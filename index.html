@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>DokiLand</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap">
+<style>
+:root{--bg:#fff;--fg:#3c3c3c;--ln:#e5e5e5;--g:#58cc02;--gd:#46a302;--b:#1cb0f6;--okb:#d7ffb8;--nob:#ffdfe0;--no:#ea2b2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131f24;--fg:#f1f7fb;--ln:#37464f;--okb:#202f36;--nob:#202f36;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#131f24;--fg:#f1f7fb;--ln:#37464f;--okb:#202f36;--nob:#202f36;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:700 17px/1.4 Nunito,system-ui,sans-serif}
+#app{max-width:480px;margin:0 auto;padding:16px 18px 220px}
+button{font:900 17px Nunito,system-ui,sans-serif;color:var(--fg);background:var(--bg);border:2px solid var(--ln);border-bottom-width:5px;border-radius:16px;padding:14px;cursor:pointer}
+button:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px}
+.wide{display:block;width:100%;margin:10px 0}.go{background:var(--g);border-color:var(--gd);color:#fff;text-transform:uppercase}.go:disabled{background:var(--ln);border-color:var(--ln)}
+.sel{border-color:var(--b);color:var(--b)}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between}.top button{padding:6px 12px}
+.bar{flex:1;height:16px;border-radius:9px;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+.unit{background:var(--g);color:#fff;border-radius:16px;padding:16px;margin:18px 0}
+.node{display:block;width:76px;height:70px;border-radius:50%;margin:18px auto;background:var(--g);border:0;border-bottom:8px solid var(--gd);color:#fff;font-size:28px}
+.node:disabled{background:var(--ln);border-bottom-color:#999}
+.say{display:flex;gap:12px;align-items:center;margin:18px 0}.face{font-size:64px}.bub{border:2px solid var(--ln);border-radius:16px;padding:12px 16px;font-size:22px}
+input{width:100%;padding:16px;font:700 18px Nunito,system-ui;background:var(--bg);color:var(--fg);border:2px solid var(--ln);border-radius:16px}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:2px solid var(--ln)}.foot>*{max-width:444px;margin-left:auto;margin-right:auto}
+.foot.ok{background:var(--okb);color:var(--g)}.foot.no{background:var(--nob);color:var(--no)}.foot.no .go{background:var(--no);border-color:#b51f1f}
+.mid{text-align:center;margin-top:60px}
+.face:empty{flex:none;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#10f5b8,#ff0050)}.mid.face{margin:60px auto 20px}body{font-family:Georgia,serif}body::after{content:"";display:block}#app::before{content:"";display:block;height:18px;margin-bottom:16px;background:repeating-linear-gradient(90deg,var(--fg) 0 14px,transparent 14px 34px)}
+button,input,.bub{font-family:Georgia,serif;border-radius:2px!important;border-width:1px!important}button:active:not(:disabled){transform:none}
+.go,.foot.no .go{background:linear-gradient(135deg,#0a9e76,#ff0050);color:#fff;border:0}.go:disabled{background:var(--ln)}.sel{border-color:#ff0050;color:#ff0050;box-shadow:inset 5px 0 #ff0050}
+.bar{height:5px}.bar i{background:linear-gradient(90deg,#10f5b8,#ff0050)}.unit{background:none;color:var(--fg);border-bottom:2px solid #ff0050;padding:8px 0;margin:24px 0 8px}
+.node{display:inline-block;width:56px;height:56px;margin:4px;border:1px solid var(--fg);border-radius:2px;background:none;color:var(--fg);font-size:18px}.node:disabled{opacity:.35}
+.say{display:block;text-align:center}.say .face{display:none}.bub{display:block;padding:28px;border-left:5px solid #ff0050!important;font-size:28px}
+.sel{border-color:#1565d8;background:#1565d8;color:#fff;box-shadow:none}.opt.right,input.right{background:#1b7f3b;border-color:#1b7f3b;color:#fff;opacity:1}.opt.wrong,input.wrong{background:#c62828;border-color:#c62828;color:#fff;opacity:1}</style></head><body><main id="app"></main><script>
+const G=[["Pronouns & Pointers","mi|I;me|me;mia|my;tu|you;tua|your;ve|he;sha|she;id|it;miko|we;veko|they;si|this;ta|that;kwa|what;ke|who;al|all;da|the"],
+["Verbs & Actions","isi|be (is/are/am);ha|have;mak|do;vok|say;go|go;tek|get;kra|make;kono|know;pensa|think;kapa|take;vido|see;ko|come;vanta|want;usa|use;fia|find;don|give;konta|tell;klasa|work;yama|call;tra|try;pida|ask;nidi|need;sena|feel;muta|become;posa|put;mina|mean;guverna|govern / rule;krea|create;ama|love;odi|hate;skri|write;lesa|read;kanta|sing;pala|speak / talk;misa-mak|eat / consume;voda-kapa|drink;duta|sleep;vaka|walk;fura|run;paka|pay;aida|help / assist;defena|defend / protect;apri|open;klose|close / shut;trova|lose / lose track of;doki|learn / study;ensa|teach / show;mova|move / shift;stope|stop / pause;vaka-ko|travel / journey;senti|sit;sta|stand;kampa|build / construct;misa-kra|cook / prepare food"],
+["Nouns & Everyday Objects","tempo|time;ano|year;pelo|people;kamina|way;solo|day;homi|man;kosa|thing;fena|woman;vita|life;pobi|child;muto|world;skola|school;famila|family;stado|state;doma|house;fono|phone;voda|water;misa|food;manya|money;amiko|friend;land|land / ground;paja|country / nation;smalo-paja|micronation;kapital|capital city;flaga|flag;duka|leader / chief;regla|law / rule;borda|border / boundary;sitizen|citizen / resident;motto|national slogan;lingva|language;kampo|field / plain;mapa|map;mense|month;semana|week;hora|hour / time of day;pasa-solo|yesterday;ko-solo|tomorrow;sola|sun;luna|moon;kalda-tempo|summer;fria-tempo|winter;mora|sea / ocean;rio|river;pina|mountain;silva|forest / woods;sielo|sky;tera|earth / soil;flora|plant / flower;fauna|animal;pasa|peace;gida|war / conflict;kontra|treaty / agreement;muto-doma|embassy;karta|document / paper / card;marta|market / shop;kambio|trade / exchange;preso|price / cost;skola-doma|library / study hall;noche|night;pasa-noche|last night;ko-noche|tonight;sol-doma|sun-room / daytime space;mar-land|beach / shore;kamina-auto|road / highway;auto|car / vehicle;voda-ship|boat / ship;sielo-ship|airplane / aircraft;amiko-doma|club / gathering space;regla-homi|officer / judge / law keeper;muta-homi|traveler / foreigner;lingva-karta|dictionary / phrasebook;gida-homi|soldier / defender;fria-voda|ice / frozen water"],
+["Descriptors, Adjectives & Adverbs","bona|good;nova|new;prima|first;fima|last;longa|long;gande|great;spia|own;vjeja|old;kora|right;baga|big;alto|high;difa|different;smalo|small;nua|now;komo|how;bene|well;onde|where;kando|when;posibili|possible / can;libre|free / independent;ofisial|official;kalda|hot / warm;fria|cold;puro|clean / pure;mado|bad;fote|strong;poko|weak;lino|fast / quick;tar|slow;plena|full;vako|empty;belo|beautiful / pretty;lefe|ugly / rough;facil|easy / simple;difi|hard / difficult;baga-tempo|early;smalo-tempo|late;fote-sola|bright / sunny;tua-spia|yours / belonging to you;mia-spia|mine / belonging to me;tota|whole / complete;en-fima|finally / at last;kasi|almost / nearly"],
+["Grammar, Connectors & Greetings","halo|hello;bye|bye;ya|yes;ne|no;i|and;ma|but;o|or;kase|because;kon|with;to|for;in|in / inside;de|of / from;-ko|plural marker suffix;sin|without;sobre|about / concerning / over;sub|under / below;ante|before;post|after;si-tempo|now / at this moment;ta-tempo|then / at that time;tute|every / each;tute-solo|everyday / daily;si-ma|however / although"]];
+
+const app=document.getElementById('app'),W=[];
+G.forEach(([n,s])=>{const a=s.split(';').map(x=>x.split('|')).filter(x=>x[0]!=='-ko').map(([c,e])=>({c,e:e.replace(/\s*\(.*?\)/g,'')}));for(let i=0;i<a.length;i+=6)W.push({n,w:a.slice(i,i+6)})});
+const ALL=W.flatMap(u=>u.w);
+const T={ec:{name:'For English Speakers',sub:'Learn Colandian',lesson:'Lesson',what:'What does this mean?',type:'Type it in Colandian',check:'Check',right:'Correct!',wrong:'Answer: ',next:'Continue',done:'Lesson complete!',out:'Out of hearts. Try again!'},
+ce:{name:'For Colandian Speakers',sub:'Doki English',lesson:'Doki',what:'Kwa si mina?',type:'Skri in English',check:'Vido',right:'Kora!',wrong:'Kora: ',next:'Go',done:'Doki en-fima!',out:'Ne vita. Tra!'}};
+let S={};try{S=JSON.parse(localStorage.getItem('nc-learn2'))||{}}catch(e){}
+S.done=S.done||{};S.xp=S.xp||0;S.streak=S.streak||0;
+const keep=()=>{try{localStorage.setItem('nc-learn2',JSON.stringify(S))}catch(e){}};
+// merges this device with the account, so neither side loses lessons
+async function sync(){if(!fb||!fb.auth.currentUser)return;const ref=fb.db.collection('users').doc(fb.auth.currentUser.uid).collection('progress').doc('dokiland');
+await fb.db.runTransaction(async t=>{const c=(await t.get(ref)).data()||{},done={};for(const k of ['ec','ce'])done[k]=[...new Set([...((c.done||{})[k]||[]),...(S.done[k]||[])])];S.done=done;S.xp=Math.max(S.xp,c.xp||0);t.set(ref,{done,xp:S.xp})});keep()}
+const save=()=>{keep();sync().catch(()=>{note='Progress saved on this device, but not synced yet.'})};
+const day=o=>new Date(Date.now()-o*864e5).toDateString();
+const el=(tag,cls,text,parent=app)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.append(e);return e};
+const btn=(cls,text,fn,parent)=>{const b=el('button',cls,text,parent);b.onclick=fn;return b};
+const clear=()=>{app.textContent='';scrollTo(0,0)};
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function home(){clear();btn('wide','Colandian Account · Ultra Mode',account);el('div','face mid','');el('h1','mid','DokiLand').style.marginTop=0;for(const k in T)btn('wide',T[k].name+' · '+T[k].sub,()=>path(k))}
+function path(k){clear();const t=T[k],done=S.done[k]||[],top=el('div','top');btn('','←',home,top);
+el('span','',S.xp+' points',top);
+btn('wide',k==='ec'?'Everyday sentences':'Tute-solo English',()=>phrases(k));let prev='';W.forEach((u,i)=>{if(u.n!==prev){prev=u.n;el('div','unit',t.sub+': '+u.w.slice(0,3).map(x=>k==='ec'?x.e.split(' / ')[0]:x.c).join(', '))}
+const open=!i||done.includes(i)||done.includes(i-1),b=btn('node',done.includes(i)?'✓':i+1,()=>teach(k,i));b.disabled=!open;b.setAttribute('aria-label',t.lesson+' '+(i+1));})}
+function lesson(k,i){const t=T[k],from=k==='ec'?'c':'e',to=k==='ec'?'e':'c',words=W[i].w;
+const qs=mix(words).map(w=>({w,typed:false})).concat(mix(words).map(w=>({w,typed:true}))),total=qs.length;let hearts=5,n=0;const tries=()=>ULTRA?'Tries: ∞':'Tries: '+hearts;
+function end(){clear();if(hearts){S.done[k]=[...new Set([...(S.done[k]||[]),i])];S.xp+=10;if(S.last!==day(0)){S.streak=S.last===day(1)?S.streak+1:1;S.last=day(0)}save()}
+el('div','face mid','');el('h2','mid',hearts?t.done+' +10 points':t.out).style.marginTop=0;btn('wide go',t.next,()=>hearts?path(k):lesson(k,i))}
+function show(){if(!hearts||!qs.length)return end();clear();
+const {w,typed}=qs[0],ask=typed?to:from,key=typed?from:to,top=el('div','top');btn('','✕',()=>path(k),top);
+el('i','',null,el('div','bar','',top)).style.width=n/total*100+'%';el('span','',tries(),top);
+el('h2','',typed?t.type:t.what);const say=el('div','say');el('span','face','',say);el('span','bub',w[ask],say);
+const good=ALL.filter(x=>x[ask]===w[ask]).flatMap(x=>x[key].toLowerCase().split(' / ')).concat(w[key].toLowerCase());
+let pick='',locked=false,inp;
+const foot=el('div','foot'),check=btn('wide go',t.check,()=>{if(locked||!pick)return;locked=true;
+const ok=good.includes(pick.trim().toLowerCase()),q=qs.shift();if(ok){n++;if(n%3===0&&!ULTRA)hearts++}else{if(!ULTRA)hearts--;qs.push(q)}app.querySelector('.top>span').textContent=tries();
+app.querySelectorAll('.opt,input').forEach(x=>x.disabled=true);app.querySelectorAll('.sel,input').forEach(x=>{x.classList.remove('sel');x.classList.add(ok?'right':'wrong')});app.querySelectorAll('.opt').forEach(x=>{if(good.includes(x.textContent.toLowerCase()))x.classList.add('right')});foot.className='foot '+(ok?'ok':'no');foot.textContent='';el('h3','',ok?t.right:t.wrong+w[key],foot);btn('wide go',t.next,show,foot).focus()},foot);
+check.disabled=true;
+const set=v=>{pick=v;check.disabled=!v.trim()};
+if(typed){inp=el('input');inp.autocapitalize='off';inp.spellcheck=false;inp.setAttribute('aria-label',t.type);inp.oninput=()=>set(inp.value);inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check.click()}}}
+else{const others=mix([...new Set(ALL.map(x=>x[key]))].filter(o=>!o.toLowerCase().split(' / ').some(m=>good.includes(m)))).slice(0,3);
+mix([w[key],...others]).forEach(o=>{const b=btn('wide opt',o,()=>{app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');set(o)})})}}
+show()}
+const PH=[['Halo, mia amiko','Hello, my friend'],['Mi isi bona','I am good'],['Tu vanta voda','You want water'],['Mi vanta misa','I want food'],['Mi nidi aida','I need help'],['Onde isi da skola','Where is the school'],['Mi go to da marta','I go to the market'],['Ve ha nova doma','He has a new house'],['Miko doki Colandian','We learn Colandian'],['Mi ama mia famila','I love my family']];
+function teach(k,i,j=0){const w=W[i].w,from=k==='ec'?'c':'e',to=k==='ec'?'e':'c';if(j>=w.length)return lesson(k,i);clear();const top=el('div','top');btn('','✕',()=>path(k),top);el('span','',(j+1)+' / '+w.length,top);
+el('h2','mid',k==='ec'?'New word':'Nova word');el('div','bub mid',w[j][from]).style.marginTop='0';el('h2','mid',w[j][to]).style.marginTop='16px';
+const x=PH.find(p=>(' '+p[k==='ec'?0:1].toLowerCase().replace(/,/g,'')+' ').includes(' '+w[j][from].split(' / ')[0].toLowerCase()+' '));
+if(x)el('p','mid',x[k==='ec'?0:1]+' = '+x[k==='ec'?1:0]).style.marginTop='0';btn('wide go',T[k].next,()=>teach(k,i,j+1))}
+function phrases(k){clear();btn('','←',()=>path(k));el('h2','',k==='ec'?'Everyday sentences':'Tute-solo English');el('p','',k==='ec'?'Say each one out loud, then tap to see its meaning.':'Pala, ma tap to vido.');
+PH.forEach(([c,e])=>{const a=k==='ec'?c:e,z=k==='ec'?e:c,b=btn('wide',a,()=>{b.textContent=b.textContent===a?a+' = '+z:a})})}
+let ULTRA=false,fb=null,note='';
+const L=f=>new Promise((r,j)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-'+f+'-compat.js';e.onload=r;e.onerror=j;document.head.append(e)});
+const ready=(async()=>{await L('app');await L('auth');await L('firestore');firebase.initializeApp({apiKey:"AIzaSyA3BYA7NtBC9wbIZaPbKsE0bI3vA1xTRgQ",authDomain:"new-comland.firebaseapp.com",projectId:"new-comland",appId:"1:514248941757:web:751c975b44a495404e17d4"});fb={auth:firebase.auth(),db:firebase.firestore()};
+fb.auth.onAuthStateChanged(u=>{ULTRA=false;if(u){bill().catch(e=>note='Could not check Ultra Mode: '+e.code);sync().catch(()=>{note='Could not sync progress.'})}})})().catch(()=>{});
+const month=()=>{const d=new Date();d.setMonth(d.getMonth()+1);return d.getTime()};
+// charges a due month, then sets ULTRA
+async function bill(){const ref=fb.db.collection('users').doc(fb.auth.currentUser.uid);
+const d=await fb.db.runTransaction(async t=>{const d=(await t.get(ref)).data();if(d.ultraOn&&Date.now()>d.ultraUntil){if(d.balance>=10){const up={balance:d.balance-10,ultraUntil:month()};t.update(ref,up);t.set(ref.collection('ledger').doc(),{delta:-10,reason:'Ultra Mode (1 month)',at:firebase.firestore.FieldValue.serverTimestamp()});Object.assign(d,up)}else{t.update(ref,{ultraOn:false});d.ultraOn=false}}return d});
+ULTRA=d.ultraUntil>Date.now();return d}
+async function account(){clear();btn('','←',home);el('h2','','Colandian Account');const ben=el('div','unit');el('h3','','Ultra Mode benefits',ben);const ul=el('ul','',null,ben);['Unlimited tries: wrong answers don’t take any away'].forEach(x=>el('li','',x,ul));const msg=el('p','','Connecting…');await ready;
+if(!fb){msg.textContent='Accounts can’t connect here.';return}
+msg.textContent=note;const fail=e=>msg.textContent='Something went wrong: '+(e.code||e.message);
+if(!fb.auth.currentUser){const u=el('input');u.placeholder='Username';const pw=el('input');pw.type='password';pw.placeholder='Password';
+btn('wide go','Sign in',()=>fb.auth.signInWithEmailAndPassword(u.value.trim().toLowerCase()+'@users.newcomland.example',pw.value).then(account,fail));el('p','','No account yet? Create one on the New Comland website.');return}
+let d;try{d=await bill()}catch(e){return fail(e)}
+el('p','','Balance: '+d.balance+' CLN');el('h3','','Your Ultra Mode');
+el('p','',ULTRA?(d.ultraOn?'Active. Next charge of 10 CLN: ':'Cancelled. Ends: ')+new Date(d.ultraUntil).toLocaleDateString():'Costs 10 CLN each month. New members get 1 week free. You can cancel any time.');
+const ref=fb.db.collection('users').doc(fb.auth.currentUser.uid),upd=x=>ref.update(x).then(account,fail);
+if(d.ultraOn)btn('wide','Cancel Ultra Mode',()=>upd({ultraOn:false}));
+else if(ULTRA)btn('wide','Resume Ultra Mode',()=>upd({ultraOn:true}));
+else if(!d.trialUsed)btn('wide go','Start 1-week free trial',()=>{if(confirm('Free for 7 days, then 10 CLN each month until you cancel. Start?'))upd({trialUsed:true,ultraOn:true,ultraUntil:Date.now()+6048e5})});
+else btn('wide go','Subscribe for 10 CLN a month',()=>{if(confirm('Pay 10 CLN now and each month until you cancel?'))upd({ultraOn:true,ultraUntil:0})});
+btn('wide','Sign out',()=>fb.auth.signOut().then(account))}
+home();
+</script></body></html>
