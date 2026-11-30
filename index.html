@@ -72,11 +72,12 @@ function play(notes){try{AC=AC||new(window.AudioContext||window.webkitAudioConte
 function bonus(k){const e=el('div','bonus',k==='ec'?'+3 Tries!':'+3 Tra!',document.body);e.setAttribute('role','status');setTimeout(()=>{e.remove()},1600);play([[1800,60,0,.18],[900,40,.1,.3],[1400,50,.25,.2]])}
 function react(i,ok){play(ok?[[660,660,0,.15],[880,880,.1,.25],[250,700,.15,.25],[160,70,.75,.12]]:[[330,250,0,.25],[240,130,.25,.45]]);i.src=CONGA[ok?'good':'bad'];i.classList.add(ok?'jump':'sad');if(ok)i.onanimationend=()=>{i.src=CONGA.normal;i.classList.remove('jump')}}
 // TETYYS SAPI4 voice; falls back to the browser's voice if it can't load
-let voice;
+let voice;const clips={};
+function clip(text){if(!clips[text]){const a=new Audio();a.preload='auto';a.src='https://tetyys.com/SAPI4/SAPI4?text='+encodeURIComponent(text)+'&voice='+encodeURIComponent('Adult Male #1, American English (TruVoice)');a.onerror=()=>{delete clips[text]};a.load();clips[text]=a}return clips[text]}
 function speak(text,k){if(voice)voice.pause();if(window.speechSynthesis)speechSynthesis.cancel();
-const a=voice=new Audio('https://tetyys.com/SAPI4/SAPI4?text='+encodeURIComponent(text)+'&voice='+encodeURIComponent('Adult Male #1, American English (TruVoice)'));
+const a=voice=clip(text);a.currentTime=0;
 let fell=false;const backup=()=>{if(fell||voice!==a||!window.speechSynthesis)return;fell=true;const u=new SpeechSynthesisUtterance(text);u.lang=k==='ec'?'it-IT':'en-US';u.rate=.8;speechSynthesis.speak(u)};
-a.onerror=backup;a.play().catch(e=>{if(e.name!=='AbortError')backup()})}
+a.onerror=()=>{delete clips[text];backup()};a.play().catch(e=>{if(e.name!=='AbortError')backup()})}
 function party(){for(let j=0;j<60;j++){const c=el('i','confetti',null,document.body);c.style.cssText='left:'+Math.random()*100+'%;background:'+['#10f5b8','#ff0050','#ffe135','#2864e6'][j%4]+';animation-delay:'+Math.random()*.6+'s';setTimeout(()=>c.remove(),3200)}}
 function home(){clear();btn('wide','Colandian Account · Ultra Mode',account);conga('normal');el('h1','mid','DokiLand').style.marginTop=0;for(const k in T)btn('wide',T[k].name+' · '+T[k].sub,()=>path(k))}
 function path(k){clear();const t=T[k],done=S.done[k]||[],top=el('div','top');btn('','←',home,top);
@@ -84,7 +85,7 @@ el('span','',S.xp+' points',top);
 btn('wide',k==='ec'?'Everyday sentences':'Tute-solo English',()=>phrases(k));let prev='';W.forEach((u,i)=>{if(u.n!==prev){prev=u.n;el('div','unit',t.sub+': '+u.w.slice(0,3).map(x=>k==='ec'?x.e.split(' / ')[0]:x.c).join(', '))}
 const open=!i||done.includes(i)||done.includes(i-1),b=btn('node',done.includes(i)?'✓':i+1,()=>teach(k,i));b.disabled=!open;b.setAttribute('aria-label',t.lesson+' '+(i+1));})}
 function lesson(k,i){const t=T[k],from=k==='ec'?'c':'e',to=k==='ec'?'e':'c',words=W[i].w;
-const qs=mix(words).map(w=>({w,typed:false})).concat(mix(words).map(w=>({w,typed:true}))),total=qs.length+2;[0,1].forEach(j=>qs.splice(3+j*5,0,{s:PH[(i*2+j)%PH.length],listen:!j}));let hearts=5,n=0,row=0;const tries=()=>ULTRA?'Tries: ∞':'Tries: '+hearts;
+const qs=mix(words).map(w=>({w,typed:false})).concat(mix(words).map(w=>({w,typed:true}))),total=qs.length+2;[0,1].forEach(j=>{const p=PH[(i*2+j)%PH.length];p.forEach(clip);qs.splice(3+j*5,0,{s:p})});let hearts=5,n=0,row=0;const tries=()=>ULTRA?'Tries: ∞':'Tries: '+hearts;
 function score(ok,q){if(ok){n++;if(++row%3===0&&!ULTRA){hearts+=3;bonus(k)}}else{row=0;if(!ULTRA)hearts--;qs.push(q)}}
 function end(){clear();if(hearts){S.done[k]=[...new Set([...(S.done[k]||[]),i])];S.xp+=10;if(S.last!==day(0)){S.streak=S.last===day(1)?S.streak+1:1;S.last=day(0)}save()}
 if(hearts)party();react(conga('normal'),!!hearts);el('h2','mid',hearts?t.done+' +10 points':t.out).style.marginTop=0;btn('wide go',t.next,()=>hearts?path(k):lesson(k,i))}
@@ -95,7 +96,7 @@ const buddy=conga('normal'),src=k==='ec'?s[1]:s[0],other=k==='ec'?'ce':'ec';
 el('div','bub mid',src).style.marginTop='0';btn('wide','🔊 '+(k==='ec'?'Play':'Pala'),()=>speak(src,other));
 const line=el('div','line'),bank=el('div','bank'),foot=el('div','foot');let locked=false;
 const check=btn('wide go',t.check,()=>{if(locked)return;locked=true;const ok=[...line.children].map(x=>x.textContent).join(' ')===words.join(' '),q=qs.shift();
-react(buddy,ok);score(ok,q);speak(say,k);top.lastChild.textContent=tries();app.querySelectorAll('.chip').forEach(x=>x.disabled=true);
+react(buddy,ok);score(ok,q);if(ok)speak(s[0],'ec');top.lastChild.textContent=tries();app.querySelectorAll('.chip').forEach(x=>x.disabled=true);
 foot.className='foot '+(ok?'ok':'no');foot.textContent='';el('h3','',ok?t.right:t.wrong+say,foot);btn('wide go',t.next,show,foot).focus()},foot);check.disabled=true;
 const extra=mix([...new Set(PH.flatMap(x=>x[k==='ec'?0:1].split(' ')))].filter(w=>!words.some(x=>x.toLowerCase()===w.toLowerCase()))).slice(0,3),order=mix(words.concat(extra));
 order.forEach(w=>{const c=btn('chip',w,()=>{(c.parentNode===bank?line:bank).append(c);play([[500,500,0,.06]]);check.disabled=!line.children.length},bank)})}
